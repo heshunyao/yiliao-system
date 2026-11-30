@@ -12,6 +12,36 @@
 - **健康直播**：直播房间管理、开播/下播、推流地址与播放地址签发、HLS 观看、自动录播并写入模拟 OSS
 - **工程化**：Consul 服务发现（可开关）、网关限流、健康检查、统一分页与响应结构、Docker Compose 编排、Makefile 构建脚本
 
+## 界面预览
+
+**登录页**
+
+![登录页](docs/screenshots/login.png)
+
+**首页仪表盘**
+
+![首页仪表盘](docs/screenshots/dashboard.png)
+
+| 就诊管理 | 科室管理 |
+| :---: | :---: |
+| ![就诊管理](docs/screenshots/visits.png) | ![科室管理](docs/screenshots/departments.png) |
+
+| 医生管理 | 药品库存 |
+| :---: | :---: |
+| ![医生管理](docs/screenshots/doctors.png) | ![药品库存](docs/screenshots/drugs.png) |
+
+| 处方管理 | 开具处方 |
+| :---: | :---: |
+| ![处方管理](docs/screenshots/prescriptions.png) | ![开具处方](docs/screenshots/prescription-create.png) |
+
+| 订单管理 | 支付管理 |
+| :---: | :---: |
+| ![订单管理](docs/screenshots/orders.png) | ![支付管理](docs/screenshots/payments.png) |
+
+| 健康直播 | 用户管理 |
+| :---: | :---: |
+| ![健康直播](docs/screenshots/lives.png) | ![用户管理](docs/screenshots/users.png) |
+
 ## 技术栈
 
 | 层次 | 技术 |
