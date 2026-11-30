@@ -1,0 +1,134 @@
+# 网关服务配置
+server:
+  port: "8080"
+  environment: "development"  # development/production
+  name: "api-gateway"
+  version: "1.0.0"
+
+# 限流配置
+rate_limit:
+  enabled: true
+  requests_per_second: 100    # 每秒请求数
+  burst: 200                  # 突发请求数
+
+# 超时配置
+timeout:
+  read: 15s
+  write: 15s
+  idle: 60s
+
+# JWT配置（生产环境请使用环境变量 JWT_SECRET 覆盖）
+jwt:
+  secret: "your-jwt-secret-key-change-in-production-please"
+  expire_hour: 24
+
+# Consul服务发现（本地开发默认关闭，网关将直接使用下方静态地址）
+consul:
+  enabled: false
+  address: "127.0.0.1:8500"
+  scheme: "http"
+  datacenter: "dc1"
+  service_id: "gateway-service-1"
+  service_name: "gateway-service"
+  service_port: 8080
+  service_address: "localhost"
+  check_interval: "10s"
+  timeout: "5s"
+
+# 微服务列表（与各服务实际端口保持一致）
+services:
+  user:
+    name: "user-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8001"
+    paths:
+      - "/api/v1/auth"
+      - "/api/v1/users"
+
+  doctor:
+    name: "doctor-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8002"
+    paths:
+      - "/api/v1/doctors"
+      - "/api/v1/schedules"
+
+  department:
+    name: "department-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8003"
+    paths:
+      - "/api/v1/departments"
+
+  prescription:
+    name: "prescription-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8004"
+    paths:
+      - "/api/v1/drugs"
+      - "/api/v1/stocks"
+      - "/api/v1/prescriptions"
+
+  payment:
+    name: "payment-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8005"
+    paths:
+      - "/api/v1/payments"
+
+  order:
+    name: "order-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8006"
+    paths:
+      - "/api/v1/orders"
+
+  visit:
+    name: "visit-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8007"
+    paths:
+      - "/api/v1/visits"
+
+  live:
+    name: "live-service"
+    enabled: true
+    timeout: 30s
+    retries: 3
+    address: "127.0.0.1:8008"
+    paths:
+      - "/api/v1/lives"
+
+# 白名单路径（不需要认证）
+public_paths:
+  - "/health"
+  - "/metrics"
+  - "/api/v1/auth/login"
+  - "/api/v1/auth/register"
+  - "/api/v1/payments/alipay/return"
+  - "/api/v1/payments/alipay/notify"
+
+# 日志配置
+log:
+  level: "info"  # debug/info/warn/error
+  format: "json" # json/text
+
+# 监控配置
+metrics:
+  enabled: true
+  path: "/metrics"
+  port: 9090

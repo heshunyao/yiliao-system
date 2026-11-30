@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package doctor;
+
+option go_package = "yiliao_system/proto/go/proto";
+
+// DoctorInfo 医生信息
+message DoctorInfo {
+    uint32 id = 1;
+    string name = 2;
+    string department_name = 3;
+    string title = 4;
+    string specialty = 5;
+    string introduction = 6;
+    string phone = 7;
+    string email = 8;
+}
+
+// GetDoctorByIDRequest 根据ID获取医生信息请求
+message GetDoctorByIDRequest {
+    uint32 doctor_id = 1;
+}
+
+// GetDoctorByIDResponse 根据ID获取医生信息响应
+message GetDoctorByIDResponse {
+    DoctorInfo doctor = 1;
+    bool success = 2;
+    string error = 3;
+}
+
+// GetDoctorsByDepartmentRequest 根据科室获取医生列表请求
+message GetDoctorsByDepartmentRequest {
+    uint32 department_id = 1;
+}
+
+// GetDoctorsByDepartmentResponse 根据科室获取医生列表响应
+message GetDoctorsByDepartmentResponse {
+    repeated DoctorInfo doctors = 1;
+    bool success = 2;
+    string error = 3;
+}
+
+// DoctorService 医生服务接口
+service DoctorService {
+    // GetDoctorByID 根据ID获取医生信息
+    rpc GetDoctorByID(GetDoctorByIDRequest) returns (GetDoctorByIDResponse);
+    
+    // GetDoctorsByDepartment 根据科室获取医生列表
+    rpc GetDoctorsByDepartment(GetDoctorsByDepartmentRequest) returns (GetDoctorsByDepartmentResponse);
+}

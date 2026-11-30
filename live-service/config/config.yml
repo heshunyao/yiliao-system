@@ -1,0 +1,55 @@
+# 直播服务配置
+service:
+  name: "live-service"
+  port: 8008
+  environment: "development"
+
+mysql:
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "123456"
+  database: "live_service"
+  charset: "utf8mb4"
+  max_connections: 100
+  max_idle_connections: 10
+  max_lifetime: 1h
+
+redis:
+  enabled: true
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 7
+  pool_size: 50
+  min_idle_conns: 10
+  dial_timeout: 5s
+  read_timeout: 3s
+  write_timeout: 3s
+
+log:
+  level: info
+  format: text
+
+# 直播流媒体配置
+# media_mode: srs       -> Docker 中的 SRS，HLS 地址 http://host:8081/live/{key}.m3u8
+# media_mode: hls_path  -> 路径式 HLS（mediamtx / node-media-server 等本地媒体服务器），
+#                          地址 http://host:8888/live/{key}/index.m3u8
+live:
+  # 主播推流使用的主机/IP，需主播网络可访问
+  push_host: "127.0.0.1"
+  # 观众播放使用的主机/IP
+  media_host: "127.0.0.1"
+  rtmp_port: 1935
+  # 媒体服务器 HTTP 端口：SRS 为 8081，本地 hls_path 模式为 8888
+  http_port: 8888
+  media_mode: "hls_path"
+  app: "live"
+
+  # 录播：开播时由 ffmpeg 拉流录制，下播后把 mp4 落到本地模拟 OSS 目录并写入数据库
+  recording:
+    enabled: true
+    # 相对 live-service 运行目录；oss-mock 服务以同一目录对外提供 HTTP 访问
+    storage_dir: "../deploy/oss/bucket"
+    public_base_url: "http://127.0.0.1:9000"
+    ffmpeg_path: "ffmpeg"

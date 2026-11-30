@@ -1,0 +1,71 @@
+server:
+  port: "8001"
+  environment: "development"
+  name: "user-service"
+  version: "1.0.0"
+
+jwt:
+  secret: "your-jwt-secret-key-change-in-production-please"
+  expire_hour: 24
+
+consul:
+  enabled: false
+  address: "localhost:8500"
+  scheme: "http"
+  datacenter: "dc1"
+  service_id: "user-service-1"
+  service_name: "user-service"
+  service_port: 8001
+  service_address: "localhost"
+  check_interval: "10s"
+  timeout: "5s"
+
+mysql:
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "123456"
+  database: "user_service"
+  charset: "utf8mb4"
+  max_connections: 100
+  max_idle_connections: 10
+  max_lifetime: 3600s
+
+redis:
+  enabled: true
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 4
+  pool_size: 50
+  min_idle_conns: 10
+  dial_timeout: 5s
+  read_timeout: 3s
+  write_timeout: 3s
+
+rabbitmq:
+  enabled: true
+  host: "10.8.0.32"
+  port: 5672
+  username: "admin"
+  password: "admin123"
+  vhost: "my_vhost"
+  heartbeat: 60
+  prefetch_count: 10
+  max_retries: 3
+  connection_timeout: 10s
+
+mongodb:
+  enabled: true
+  host: "10.8.0.32"
+  port: 27017
+  username: "mongo"
+  password: "mongo"
+  database: "tobacco_cloud"
+  auth_source: "admin"
+
+log:
+  level: "info"
+  format: "json"
+  output: "stdout"
+  file: "./logs/user-service.log"

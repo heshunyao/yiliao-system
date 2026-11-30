@@ -1,0 +1,41 @@
+service:
+  name: order-service
+  port: 8006
+  environment: development
+
+mysql:
+  host: localhost
+  port: 3306
+  username: root
+  password: "123456"
+  database: yiliao_order
+  charset: utf8mb4
+  max_connections: 100
+  max_idle_connections: 10
+  max_lifetime: 3600
+
+redis:
+  enabled: true
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 5
+  pool_size: 50
+  min_idle_conns: 10
+  dial_timeout: 5s
+  read_timeout: 3s
+  write_timeout: 3s
+
+consul:
+  enabled: false
+  address: 127.0.0.1:8500
+  service_id: order-service-1
+  service_name: order-service
+  service_port: 8006
+  service_address: localhost
+  check_interval: 10s
+  timeout: 5s
+
+log:
+  level: info
+  format: json

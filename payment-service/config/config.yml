@@ -1,0 +1,58 @@
+service:
+  name: payment-service
+  port: 8005
+  environment: development
+
+mysql:
+  host: localhost
+  port: 3306
+  username: root
+  password: "123456"
+  database: yiliao_payment
+  charset: utf8mb4
+  log_level: info
+  max_connections: 100
+  max_idle_connections: 10
+  max_lifetime: 3600
+
+redis:
+  enabled: true
+  host: "localhost"
+  port: 6379
+  password: ""
+  db: 4
+  pool_size: 50
+  min_idle_conns: 10
+  dial_timeout: 5s
+  read_timeout: 3s
+  write_timeout: 3s
+
+consul:
+  enabled: false
+  address: 127.0.0.1:8500
+  service_id: payment-service-1
+  service_name: payment-service
+  service_port: 8005
+  service_address: localhost
+  check_interval: 10s
+  timeout: 5s
+
+log:
+  level: info
+  format: text
+
+services:
+  visit:
+    address: "127.0.0.1:8007"
+
+alipay:
+  enabled: true
+  app_id: 9021000126628544
+  private_key: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3MW/WHDHlfyFP3aSLDNjYcDQm97AboXNeifMH8OAx+uEReCkcR7jjrbNf05ufaLDoJo3jP5PPVvDjCQhAlnizwomTiOH7UQH2XYmLEJY7nTF//qejEpLJYe9ZfsqjssXwhlV9WVTJpz8oAnu/Ff4r5iyPb50RG0kd2nbh/1SbGS3p/DbAJfmsaK72DGmXYNS2zrzdIUnXcjgeX+zD9FZljyJQ74CZ9s3/VZre2mQu2qJTyT18h3H97+OSJcE5zcolNqhGq9AOIUlbqaUcVDUVk1Uwfy4NmIZtMH9ybA7W4KqVm9F1QgOvBRSQdCUQgvqjsr9ycX+oH8cd3e7ai/lmQIDAQAB"
+  public_key: "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCEEclxyOufEQwxy+MDmapOqda0DGC+DprNU0k32J+HeSxAlEu/nFq3e3+xYOyuS+u2yjzHaGMxMshOGu1QSKV+8dMoAeJb5fAL2gdFOn1ylTO71U14G65SYKTkAHO2joARrgS/zbHA17Ez02G+mMFxQt3qA+OI3XkBefEdb0ep44em785bSW0YtCBedh3etOyERfxwGFwphayLukonrbiDrQgR5EOQXXsNrO2JNwOGIjvvBOiZdvoNKNqk6S/47Rr3KY9qj3TAk2onpXTeMbA2cF2nFdtdN0k8a/Smt1RbUgJTTf0H3IMAxPTgwAfn7VR2KJpMlIQytI7MRAgoqfYVAgMBAAECggEALsv2q0DcbJKn1YU/PWlXtWPs1gOEzBN0usiGKymw7Vn8Wi2x4YVPh7BVAM8tTl1MeoqSmr3cV/R8kWBtMoNrUN3zSjvQr2t8cVaiON+Oz+kaWbYtKx/z1vCzvK6EUe2QZ7NXr3b9Qy2qdoiyG80Yzj85TtBt8XM4i1NgImPp6sJYQKmGO58bilKPtVbE8bx24TnEqVTl/44Dvec4PgKyatmCTjQJd3GdtniAIuMisT+rZIN3DMejOVTs9qnV/ER+zB4kAqFJUu8G5jOt1pV+/zOY5QshqJN4Ojy983MjSFEEGj6rBf99Y1pubooAmOhYNEs4tugdKj0JwthSHwc+iQKBgQDARjN3MlFeyAwSSYDAGRx3YJIFkz3LrBD5WWx3mo49YzQjT3wqATRPuDMFfJJqSN/KKxNIKn/0344q0A7xzQdkbtBYRtkv/dczddnab8npf0zue587zgCUrtA7c1ohvofaeXGYdCESQzUl96w00H6C57kWC3HvRjoYiTcxGlcawwKBgQCv12xAhq40RBwo5LZIn0hUATDNOU5eQnSCYgyrOdvxa2+7HSFwgByzCepHWQwpt0qjotcbkbSATkzECDGRbH4p4ZxZrijUsB9uh1iwNjv4qyjmr2uzpf+7CdxHMCIOhpslA9T4gx/U+9PUMPirv22/ffMy1Fzl5wIaA53zIVuuRwKBgDAaYA3WHN1llv+MPBXTMnf7RQz4BWHLLoPzh1t041kgVI7w99NaccfwAXPB8q98g+CEXlKTr2eH9n1niBWegdbyklVDhFqpWwmY1mP7y7wLCSgw7Wl85FBOW/JDraz7ielysKS/iPaUsdtJ119vOfduGbQWMO731tkEmzZBrMEZAoGAdikVdjrKfxaxsY0XLK/UQ5bVO2Lh1ZdkgWTvzHPB53Xhi+QkX1vHbUwhYTZmZPXlMxau47jCiWGUVjqHTIiSMwSHMwBEMb/0LyrGHwsiu5QQlQuWHQ9UTFRw8GlYyVgMkxADIcfDMTTUAIez4n1teztgnGx1zIuyLtb1Ybaty+sCgYEAvOZLZVP2OEZUvr1mfxu+ohZRIFz3zF5Uy8jjs0eezStbXHDeGh9RfvC5BmomyvtYyUGHZiSdH1jbxh6IzZ40pg6YFAHmVQJWbH8BksPGCOdZoYa02dci3Z3zsaI/MxXGOVsJYljRIW34qkbRz7vXIgpZLvoLcD6ieRDKYAkULgI="
+  gateway_url: https://openapi-sandbox.dl.alipaydev.com/gateway.do
+  return_url: http://localhost:8005/api/v1/payments/alipay/return
+  notify_url: http://localhost:8005/api/v1/payments/alipay/notify
+
+mock:
+  enabled: true

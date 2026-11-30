@@ -1,0 +1,62 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: yiliao-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./deploy/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD:-123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: yiliao-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # 直播流媒体（SRS）：OBS 推流到 1935，观众通过 8081 播放 HLS/HTTP-FLV
+  srs:
+    image: ossrs/srs:5
+    container_name: yiliao-srs
+    restart: unless-stopped
+    command: ./objs/srs -c conf/srs.conf
+    ports:
+      - "1935:1935"
+      - "8081:8080"
+      - "1985:1985"
+    volumes:
+      - ./deploy/srs/srs.conf:/usr/local/srs/conf/srs.conf:ro
+
+  # 可选：启用服务发现时启动，并把各服务 config.yml 中 consul.enabled 置为 true
+  consul:
+    image: hashicorp/consul:1.18
+    container_name: yiliao-consul
+    restart: unless-stopped
+    profiles: ["consul"]
+    command: agent -dev -client=0.0.0.0
+    ports:
+      - "8500:8500"
+
+volumes:
+  mysql-data:
+  redis-data:

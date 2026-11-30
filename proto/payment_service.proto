@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package payment;
+
+option go_package = "yiliao_system/proto/go/proto";
+
+// PaymentRequest 创建支付订单请求
+message PaymentRequest {
+    string payment_type = 1;
+    double amount = 2;
+    uint32 patient_id = 3;
+    uint32 doctor_id = 4;
+    uint32 visit_id = 5;
+    string payment_method = 6;
+    string remark = 7;
+}
+
+// PaymentResponse 创建支付订单响应
+message PaymentResponse {
+    string order_id = 1;
+    string pay_url = 2;
+    bool success = 3;
+    string error = 4;
+}
+
+// PaymentService 支付服务接口
+service PaymentService {
+    // CreatePayment 创建支付订单
+    rpc CreatePayment(PaymentRequest) returns (PaymentResponse);
+}

@@ -1,0 +1,47 @@
+service:
+  name: prescription-service
+  port: 8004
+  environment: development
+
+mysql:
+  host: localhost
+  port: 3306
+  username: root
+  password: "123456"
+  database: prescription_service
+  charset: utf8mb4
+  max_connections: 100
+  max_idle_connections: 10
+  max_lifetime: 3600
+
+redis:
+  enabled: true
+  host: localhost
+  port: 6379
+  password: ""
+  db: 0
+  pool_size: 10
+  min_idle_conns: 5
+  dial_timeout: 5s
+  read_timeout: 3s
+  write_timeout: 3s
+
+consul:
+  enabled: false
+  address: 127.0.0.1:8500
+  service_id: prescription-service-1
+  service_name: prescription-service
+  service_port: 8004
+  service_address: localhost
+  check_interval: 10s
+  timeout: 5s
+
+log:
+  level: info
+  format: text
+
+# 下游服务静态地址（Consul 不可用时兜底）
+services:
+  doctor:
+    address: "127.0.0.1:8002"
+

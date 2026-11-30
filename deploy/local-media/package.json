@@ -1,0 +1,12 @@
+{
+  "name": "local-media",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地测试用 RTMP/HLS 媒体服务器（替代 SRS，无需 Docker）",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "node-media-server": "^2.7.4"
+  }
+}
