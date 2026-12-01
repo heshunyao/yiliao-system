@@ -53,6 +53,7 @@ func SetupRoutes(r *gin.Engine, serviceProxy *proxy.ServiceProxy, logger *logrus
 	userAdmin.Use(jwtAuth, adminOnly)
 	{
 		userAdmin.GET("", serviceProxy.ProxyTo(svcUser))
+		userAdmin.POST("", serviceProxy.ProxyTo(svcUser))
 		userAdmin.GET("/:id", serviceProxy.ProxyTo(svcUser))
 		userAdmin.PUT("/:id", serviceProxy.ProxyTo(svcUser))
 		userAdmin.PUT("/:id/status", serviceProxy.ProxyTo(svcUser))
