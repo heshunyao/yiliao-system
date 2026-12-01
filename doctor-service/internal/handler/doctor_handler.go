@@ -171,6 +171,27 @@ func (h *DoctorHandler) CreateSchedule(c *gin.Context) {
 	response.Created(c, schedule)
 }
 
+func (h *DoctorHandler) ListSchedules(c *gin.Context) {
+	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
+	pageSize, _ := strconv.Atoi(c.DefaultQuery("pageSize", "10"))
+
+	if page < 1 {
+		page = 1
+	}
+	if pageSize < 1 || pageSize > 100 {
+		pageSize = 10
+	}
+
+	schedules, total, err := h.scheduleService.ListSchedules(page, pageSize)
+	if err != nil {
+		log.Printf("获取排班列表失败: %+v", err)
+		response.ServerError(c, "获取排班列表失败")
+		return
+	}
+
+	response.Page(c, schedules, total, page, pageSize)
+}
+
 func (h *DoctorHandler) GetScheduleByID(c *gin.Context) {
 	idStr := c.Param("id")
 	id, err := strconv.ParseUint(idStr, 10, 32)

@@ -1,6 +1,10 @@
 import apiClient from './base'
 
 export const scheduleAPI = {
+  // 分页查询排班（不指定条件时返回全部）
+  listAll(params = {}) {
+    return apiClient.get('/schedules', { params })
+  },
   // 按医生查询排班
   listByDoctor(doctorId) {
     return apiClient.get('/schedules/doctor', { params: { doctorId } })

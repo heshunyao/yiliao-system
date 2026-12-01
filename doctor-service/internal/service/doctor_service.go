@@ -74,6 +74,9 @@ type ScheduleService interface {
 	//   排班响应信息和可能的错误
 	GetScheduleByID(id uint) (*model.ScheduleResponse, error)
 
+	// ListSchedules 获取排班列表（分页）
+	ListSchedules(page, pageSize int) ([]*model.ScheduleResponse, int64, error)
+
 	// GetSchedulesByDoctorID 根据医生ID获取排班列表
 	// 参数:
 	//   doctorID: 医生ID

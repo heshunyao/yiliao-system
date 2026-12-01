@@ -98,10 +98,11 @@ func SetupRoutes(r *gin.Engine, serviceProxy *proxy.ServiceProxy, logger *logrus
 	schedules := v1.Group("/schedules")
 	schedules.Use(jwtAuth)
 	{
-		schedules.GET("/:id", serviceProxy.ProxyTo(svcDoctor))
+		schedules.GET("", serviceProxy.ProxyTo(svcDoctor))
 		schedules.GET("/doctor", serviceProxy.ProxyTo(svcDoctor))
 		schedules.GET("/date", serviceProxy.ProxyTo(svcDoctor))
 		schedules.GET("/doctor-date", serviceProxy.ProxyTo(svcDoctor))
+		schedules.GET("/:id", serviceProxy.ProxyTo(svcDoctor))
 	}
 
 	scheduleAdmin := v1.Group("/schedules")

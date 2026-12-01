@@ -238,6 +238,18 @@ func (s *scheduleService) GetScheduleByID(id uint) (*model.ScheduleResponse, err
 	return s.convertToScheduleResponse(schedule)
 }
 
+func (s *scheduleService) ListSchedules(page, pageSize int) ([]*model.ScheduleResponse, int64, error) {
+	schedules, total, err := s.scheduleRepo.FindAll(page, pageSize)
+	if err != nil {
+		return nil, 0, err
+	}
+	resp, err := s.convertToScheduleResponses(schedules)
+	if err != nil {
+		return nil, 0, err
+	}
+	return resp, total, nil
+}
+
 func (s *scheduleService) GetSchedulesByDoctorID(doctorID uint) ([]*model.ScheduleResponse, error) {
 	schedules, err := s.scheduleRepo.FindByDoctorID(doctorID)
 	if err != nil {

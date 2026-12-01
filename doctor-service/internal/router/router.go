@@ -36,10 +36,11 @@ func SetupRoutes(doctorHandler *handler.DoctorHandler) *gin.Engine {
 		schedules := api.Group("/schedules")
 		{
 			schedules.POST("", doctorHandler.CreateSchedule)
-			schedules.GET("/:id", doctorHandler.GetScheduleByID)
+			schedules.GET("", doctorHandler.ListSchedules)
 			schedules.GET("/doctor", doctorHandler.GetSchedulesByDoctorID)
 			schedules.GET("/date", doctorHandler.GetSchedulesByDate)
 			schedules.GET("/doctor-date", doctorHandler.GetSchedulesByDoctorAndDate)
+			schedules.GET("/:id", doctorHandler.GetScheduleByID)
 			schedules.PUT("/:id", doctorHandler.UpdateSchedule)
 			schedules.DELETE("/:id", doctorHandler.DeleteSchedule)
 		}

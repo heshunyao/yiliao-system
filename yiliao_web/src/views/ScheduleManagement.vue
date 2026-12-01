@@ -49,6 +49,18 @@
           </template>
         </el-table-column>
       </el-table>
+
+      <div class="pagination-container">
+        <el-pagination
+          v-model:current-page="pagination.page"
+          v-model:page-size="pagination.pageSize"
+          :total="pagination.total"
+          layout="prev, pager, next, jumper, ->, total"
+          :page-sizes="[10, 20, 50]"
+          @size-change="handleSizeChange"
+          @current-change="loadSchedules"
+        />
+      </div>
     </el-card>
 
     <el-dialog v-model="dialogVisible" :title="form.id ? '编辑排班' : '新增排班'" width="520px">
@@ -98,6 +110,7 @@ const loading = ref(false)
 const submitting = ref(false)
 const schedules = ref([])
 const doctors = ref([])
+const pagination = reactive({ page: 1, pageSize: 10, total: 0 })
 const filter = reactive({ doctorId: null, date: '' })
 
 const dialogVisible = ref(false)
@@ -135,10 +148,18 @@ const loadSchedules = async () => {
     } else if (filter.date) {
       res = await scheduleAPI.listByDate(filter.date)
     } else {
-      loading.value = false
+      res = await scheduleAPI.listAll({ page: pagination.page, pageSize: pagination.pageSize })
+      // 分页列表：data 为 {list, total, page, pageSize}
+      const data = res.data || {}
+      schedules.value = data.list || []
+      pagination.total = data.total || 0
+      pagination.page = data.page || pagination.page
+      pagination.pageSize = data.pageSize || pagination.pageSize
       return
     }
+    // 按条件筛选返回纯数组
     schedules.value = normalize(res.data)
+    pagination.total = schedules.value.length
   } catch (e) {
     ElMessage.error(e.message || '加载排班失败')
   } finally {
@@ -159,7 +180,13 @@ const loadDoctors = async () => {
 const resetFilter = () => {
   filter.doctorId = null
   filter.date = ''
-  schedules.value = []
+  pagination.page = 1
+  loadSchedules()
+}
+
+const handleSizeChange = () => {
+  pagination.page = 1
+  loadSchedules()
 }
 
 const openCreate = () => {
@@ -220,7 +247,10 @@ const handleDelete = async (row) => {
   }
 }
 
-onMounted(loadDoctors)
+onMounted(async () => {
+  await loadDoctors()
+  loadSchedules()
+})
 </script>
 
 <style scoped>
@@ -259,5 +289,11 @@ onMounted(loadDoctors)
 
 .data-card {
   border-radius: 8px;
+}
+
+.pagination-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
 }
 </style>

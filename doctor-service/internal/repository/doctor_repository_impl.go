@@ -97,9 +97,29 @@ func (r *scheduleRepository) FindByID(id uint) (*model.Schedule, error) {
 	return &schedule, nil
 }
 
+func (r *scheduleRepository) FindAll(page, pageSize int) ([]*model.Schedule, int64, error) {
+	var schedules []*model.Schedule
+	var total int64
+
+	if page < 1 {
+		page = 1
+	}
+	if pageSize < 1 || pageSize > 100 {
+		pageSize = 10
+	}
+	offset := (page - 1) * pageSize
+
+	r.db.Model(&model.Schedule{}).Count(&total)
+	err := r.db.Preload("Doctor").Order("date asc").Offset(offset).Limit(pageSize).Find(&schedules).Error
+	if err != nil {
+		return nil, 0, err
+	}
+	return schedules, total, nil
+}
+
 func (r *scheduleRepository) FindByDoctorID(doctorID uint) ([]*model.Schedule, error) {
 	var schedules []*model.Schedule
-	err := r.db.Where("doctor_id = ?", doctorID).Order("date asc").Find(&schedules).Error
+	err := r.db.Preload("Doctor").Where("doctor_id = ?", doctorID).Order("date asc").Find(&schedules).Error
 	if err != nil {
 		return nil, err
 	}
@@ -127,7 +147,7 @@ func (r *scheduleRepository) FindByDoctorAndDate(doctorID uint, date string) ([]
 	}
 
 	var schedules []*model.Schedule
-	err = r.db.Where("doctor_id = ? AND date = ?", doctorID, targetDate).Find(&schedules).Error
+	err = r.db.Preload("Doctor").Where("doctor_id = ? AND date = ?", doctorID, targetDate).Find(&schedules).Error
 	if err != nil {
 		return nil, err
 	}

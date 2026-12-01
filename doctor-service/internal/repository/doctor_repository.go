@@ -21,6 +21,7 @@ type DoctorRepository interface {
 type ScheduleRepository interface {
 	Create(schedule *model.Schedule) error
 	FindByID(id uint) (*model.Schedule, error)
+	FindAll(page, pageSize int) ([]*model.Schedule, int64, error)
 	FindByDoctorID(doctorID uint) ([]*model.Schedule, error)
 	FindByDate(date string) ([]*model.Schedule, error)
 	FindByDoctorAndDate(doctorID uint, date string) ([]*model.Schedule, error)
